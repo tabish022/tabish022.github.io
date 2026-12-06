@@ -54,7 +54,7 @@ More work is on my GitHub, including [retail-sql-powerbi-analytics](https://gith
 
 ## 🙋 About Me
 
-Built by **Tabish Afzal** as a hands-on SQL project to practice the real workflow of a Data Analyst end to end: designing a star-schema database, auditing raw data for quality issues, exploring it, and writing advanced queries to turn 60K+ raw sales records into business insights.
+Built by **Tabish Afzal**
 
 · 🔗 [LinkedIn](https://www.linkedin.com/in/tabish-afzal/) · 💼 [Portfolio](https://github.com/tabish022)
 
