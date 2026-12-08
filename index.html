@@ -318,6 +318,34 @@ footer.site{margin-top:0;padding:22px clamp(16px,3.5vw,48px) 26px;border-top:1px
 .hero-char .eye img{position:absolute;max-width:none;display:block;will-change:transform}
 @media (max-width:900px){.hero-char{width:min(94%,520px);height:auto}}
 html{scroll-behavior:auto}
+
+/* ---------- mobile polish: one card style, bottom dock, symbol-only "next" button ---------- */
+.next-hint[hidden]{display:none}
+.next-hint{flex-direction:column;align-items:center;gap:8px;margin:8px auto 24px;padding:0;color:var(--muted)}
+.next-hint .nh-c{width:48px;height:48px;border-radius:50%;background:var(--inv);color:var(--on-inv);display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.22);transition:transform .2s}
+.next-hint:hover .nh-c{transform:translateY(3px)}
+.next-hint .nh-c svg{width:22px;height:22px;animation:bob 1.4s ease-in-out infinite}
+.next-hint .nh-t{font:800 11px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.dock{display:none}
+@media (max-width:960px){
+  .hero-intro{background:var(--card);color:var(--ink);box-shadow:var(--raise)}
+  .hero-intro .hello{color:var(--muted)}
+  .hero-intro h2,.hero-intro .lead{color:var(--ink)}
+  .hero-intro .role-grid{gap:6px;margin-top:14px}
+  .hero-intro .role-grid li{background:var(--chip-bg);color:var(--ink);border:1px solid rgba(0,0,0,.08);box-shadow:none;min-height:38px;font-size:11px;border-radius:999px}
+  .hero-cta{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .hero-cta .btn{min-height:46px;padding:0 6px;font-size:11px;gap:5px}
+  .hero-cta .btn:first-child{grid-column:1/-1;min-height:52px;font-size:12.5px}
+}
+@media (max-width:700px){
+  body{padding-bottom:92px}
+  .dock{display:flex;position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:50;justify-content:space-between;gap:2px;padding:6px;border-radius:22px;background:var(--inv);box-shadow:0 12px 32px rgba(0,0,0,.32);animation:dockIn .8s 1.4s cubic-bezier(.2,.75,.2,1) both}
+  .dock button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 7px;border:0;border-radius:16px;background:none;color:var(--on-inv);opacity:.72;font:800 9px Manrope,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+  .dock button svg{width:20px;height:20px}
+  .dock button[aria-current="page"]{background:var(--on-inv);color:var(--inv);opacity:1}
+}
+@keyframes dockIn{from{transform:translateY(120%);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion: reduce){.dock{animation:none}}
 </style>
 <link rel="canonical" href="https://tabish022.github.io/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Tabish Afzal","alternateName":["Tabish Afzal Data Analyst","Tabish Afzal Basti"],"jobTitle":"Data Operations Executive","worksFor":{"@type":"Organization","name":"3Wheels AI Pvt Ltd"},"url":"https://tabish022.github.io/","image":"https://tabish022.github.io/tabish-afzal.jpg","email":"mailto:tabishafzal28@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Basti","addressRegion":"Uttar Pradesh","addressCountry":"IN"},"knowsAbout":["SQL","Power BI","Excel","Python","Data Analysis"],"sameAs":["https://www.linkedin.com/in/tabish-afzal/","https://github.com/tabish022"]}</script>
@@ -979,9 +1007,15 @@ function armReveal(p) {
 const rail = document.createElement("div"); rail.className = "rail"; rail.setAttribute("role", "navigation"); rail.setAttribute("aria-label", "Page progress");
 rail.innerHTML = PAGES.map(p => `<button type="button" data-page="${p[0]}" aria-label="${p[1]}" title="${p[1]}"></button>`).join("");
 document.body.appendChild(rail);
+const DOCK = { home: ["Home", "M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"], about: ["About", "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6"], projects: ["Projects", "M3 7h18v13H3zM8 7V4h8v3"], certifications: ["Certs", "M12 14a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.5 13l-1.5 8 5-3 5 3-1.5-8"], resume: ["Resume", "M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8"], contact: ["Contact", "M3 5h18v14H3zM3 6l9 7 9-7"] };
+const dock = document.createElement("nav"); dock.className = "dock"; dock.setAttribute("aria-label", "Sections");
+dock.innerHTML = PAGE_IDS.map(id => `<button type="button" data-page="${id}" aria-label="${DOCK[id][0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${DOCK[id][1]}"/></svg>${DOCK[id][0]}</button>`).join("");
+document.body.appendChild(dock);
 function updateNav(p) {
   const i = PAGE_IDS.indexOf(p), nx = PAGE_IDS[i + 1], h = $("#nextHint");
-  if (nx && p !== "home") { h.hidden = false; h.dataset.page = nx; h.innerHTML = `Scroll for ${PAGES[i + 1][1]} ${ic("download").replace('<path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/>', '<path d="M12 4v14m0 0l-5-5m5 5l5-5"/>')}`; } else h.hidden = true;
+  [rail, dock].forEach(n => $$("button", n).forEach(b => b.setAttribute("aria-current", b.dataset.page === p ? "page" : "false")));
+  if (nx) { h.hidden = false; h.dataset.page = nx; h.setAttribute("aria-label", "Next: " + DOCK[nx][0]);
+    h.innerHTML = `<span class="nh-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span><span class="nh-t">${DOCK[nx][0]}</span>`; } else h.hidden = true;
 }
 
 /* scroll wheel / swipe past the page end moves to the next or previous page */
